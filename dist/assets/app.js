@@ -103,17 +103,15 @@ function setupTimeline(journey) {
     active = index;
     jobs.forEach((job, i) => {
       job.classList.toggle('lit', i === index);
+      tabs[i].style.setProperty('--distance', i - index);
+      tabs[i].dataset.depth = Math.abs(i - index);
       if (i === index) tabs[i].setAttribute('aria-current', 'step');
       else tabs[i].removeAttribute('aria-current');
     });
-    const tab = tabs[index];
-    if (rail.scrollWidth > rail.clientWidth) {
-      rail.scrollLeft = tab.offsetLeft + (tab.offsetWidth - rail.clientWidth) / 2;
-    }
   }
   function followScroll() {
     pending = false;
-    const anchor = innerHeight * .45;
+    const anchor = innerHeight * .5;
     const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
     const index = jobs.findLastIndex(job => job.getBoundingClientRect().top <= anchor);
     select(atEnd ? jobs.length - 1 : Math.max(0, index));
@@ -125,10 +123,10 @@ function setupTimeline(journey) {
   function jump(index) {
     const job = jobs[index];
     const top = job.getBoundingClientRect().top + scrollY;
-    const offset = Math.max(rail.clientHeight < 100 ? 66 : 24, innerHeight * .45 - job.offsetHeight / 2);
+    const offset = Math.max(16, (innerHeight - job.offsetHeight) / 2);
     history.replaceState(null, '', '#' + job.id);
     window.scrollTo({top: Math.max(0, top - offset), behavior: paused || reduced.matches ? 'instant' : 'smooth'});
-    select(index);
+    schedule();
   }
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => jump(index));
@@ -143,6 +141,13 @@ function setupTimeline(journey) {
     });
   });
   journey.classList.add('tracking');
+  // Align deep links to the wheel even on tall screens.
+  function alignFragment() {
+    const job = jobs.find(item => '#' + item.id === location.hash);
+    if (job) job.scrollIntoView({block:'center', behavior:'instant'});
+  }
+  addEventListener('hashchange', alignFragment);
+  addEventListener('load', alignFragment);
   addEventListener('scroll', schedule, {passive:true});
   addEventListener('resize', schedule);
   addEventListener('pageshow', schedule);
