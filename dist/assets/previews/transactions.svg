@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" role="img" aria-labelledby="title desc">
+<title id="title">Transaction processing architecture</title>
+<desc id="desc">Kafka events reach a Spring Boot service that validates transactions, persists records in SQL and exposes a REST API.</desc>
+<defs>
+ <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#667ca5" opacity=".25"/></pattern>
+ <marker id="head" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#86abe1" stroke-width="1.1"/></marker>
+</defs>
+<rect width="1100" height="680" fill="#101b32"/><rect width="1100" height="680" fill="url(#dots)"/>
+<g font-family="system-ui,sans-serif" fill="#f0f5ff">
+<text x="62" y="83" font-size="21" letter-spacing="4" fill="#9cbafb">FORAGE  /  SYSTEM DESIGN</text>
+<text x="60" y="161" font-weight="600" font-size="55">Transaction processing</text>
+<g fill="none" stroke="#86abe1" stroke-width="4" marker-end="url(#head)">
+<path d="M285 409H402"/><path d="M665 409H719Q743 409 743 385V320Q743 298 765 298H808"/><path d="M665 409H718Q743 409 743 432V500Q743 522 765 522H808"/></g>
+<g fill="#1c2e4e" stroke="#50668d" stroke-width="2"><rect x="58" y="310" width="227" height="198" rx="20"/><rect x="818" y="220" width="224" height="157" rx="20"/><rect x="818" y="444" width="224" height="157" rx="20"/><rect x="412" y="286" width="253" height="246" rx="20" fill="#193c43" stroke="#58b9a6"/></g>
+<g text-anchor="middle" font-size="31" font-weight="600">
+<text x="171" y="428">Kafka</text><text x="538" y="428">Spring Boot</text><text x="930" y="292">SQL</text><text x="930" y="518">REST API</text>
+<g fill="#bacbe7" font-size="21" font-weight="400"><text x="171" y="465">Events</text><text x="538" y="465">Validation</text><text x="930" y="331">Storage</text><text x="930" y="557">Queries</text></g></g>
+<g fill="#8ab0ff"><circle cx="142" cy="365" r="8"/><circle cx="171" cy="365" r="8"/><circle cx="200" cy="365" r="8"/></g>
+<circle cx="538" cy="360" r="27" fill="none" stroke="#86e8b6" stroke-width="4"/><path d="M525 360l9 9 18-19" fill="none" stroke="#86e8b6" stroke-width="5"/>
+</g></svg>

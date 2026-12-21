@@ -6,7 +6,7 @@ syncTheme(); themeButton.addEventListener('click', toggleTheme);
 document.querySelector(`nav [data-page="${document.body.dataset.page}"]`)?.setAttribute('aria-current', 'page');
 const palette = $('#palette'), commandSearch = $('#command-search');
 function filterCommands() { let count = 0; document.querySelectorAll('#command-list > *').forEach(item => { item.hidden = !item.textContent.toLowerCase().includes(commandSearch.value.trim().toLowerCase()); if (!item.hidden) count++; }); $('#command-empty').hidden = count > 0; }
-function openPalette() { if (palette.open) return; commandSearch.value = ''; filterCommands(); palette.showModal(); commandSearch.focus(); }
+function openPalette() { if (palette.open || document.querySelector('.preview-modal[open]')) return; commandSearch.value = ''; filterCommands(); palette.showModal(); commandSearch.focus(); }
 $('#commands').addEventListener('click', openPalette); $('#close-palette').addEventListener('click', () => palette.close());
 $('#command-theme').addEventListener('click', () => { toggleTheme(); palette.close(); });
 commandSearch.addEventListener('input', filterCommands);
@@ -187,3 +187,22 @@ function setupTimeline(journey) {
   followScroll();
 }
 if ($('.journey')) setupTimeline($('.journey'));
+
+document.querySelectorAll('.preview-modal').forEach(modal => {
+  const full = modal.querySelector('img');
+  document.querySelectorAll('.project-preview').forEach(button => {
+    button.addEventListener('click', () => {
+      const thumbnail = button.querySelector('img');
+      full.src = thumbnail.currentSrc || thumbnail.src;
+      modal.querySelector('#preview-caption').textContent = thumbnail.alt;
+      modal.showModal();
+    });
+  });
+  modal.querySelector('button').addEventListener('click', () => modal.close());
+  modal.addEventListener('click', event => {
+    if (event.target !== modal) return;
+    const box = modal.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) modal.close();
+  });
+});
