@@ -97,36 +97,65 @@ function setupTimeline(journey) {
   const tabs = [...rail.querySelectorAll('button')];
   const jobs = tabs.map(tab => document.getElementById(tab.dataset.job));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let active = -1, pending = false;
-  function select(index) {
-    if (active === index) return;
-    active = index;
-    jobs.forEach((job, i) => {
-      job.classList.toggle('lit', i === index);
-      tabs[i].style.setProperty('--distance', i - index);
-      tabs[i].dataset.depth = Math.abs(i - index);
-      if (i === index) tabs[i].setAttribute('aria-current', 'step');
-      else tabs[i].removeAttribute('aria-current');
-    });
+  const panels = jobs.map(job => job.querySelector('.milestone'));
+  const lamp = rail.querySelector('.lamp');
+  const center = element => {
+    const rect = element.getBoundingClientRect();
+    return rect.top + rect.height / 2;
+  };
+  let pending = false, settleTimer, restingIndex = -1;
+  function position() {
+    const line = center(lamp);
+    const centers = panels.map(center);
+    let next = centers.findIndex(y => y >= line);
+    if (next < 0) next = centers.length - 1;
+    const prev = Math.max(0, next - 1);
+    const fraction = (line - centers[prev]) / Math.max(1, centers[next] - centers[prev]);
+    const phase = prev + Math.max(0, Math.min(1, fraction));
+    const index = Math.round(phase);
+    return { phase, index, aligned: Math.abs(centers[index] - line) <= 3 };
   }
   function followScroll() {
     pending = false;
-    const anchor = innerHeight * .5;
-    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    const index = jobs.findLastIndex(job => job.getBoundingClientRect().top <= anchor);
-    select(atEnd ? jobs.length - 1 : Math.max(0, index));
+    const {phase, index, aligned} = position();
+    journey.classList.toggle('aligned', aligned);
+    if (aligned) restingIndex = index;
+    jobs.forEach((job, i) => {
+      const selected = aligned && i === index;
+      job.classList.toggle('lit', selected);
+      const distance = i - (aligned ? index : phase);
+      tabs[i].style.setProperty('--distance', distance);
+      tabs[i].dataset.depth = Math.round(Math.abs(distance));
+      if (selected) tabs[i].setAttribute('aria-current', 'step');
+      else tabs[i].removeAttribute('aria-current');
+    });
   }
   function schedule() {
     if (!pending) requestAnimationFrame(followScroll);
     pending = true;
   }
-  function jump(index) {
-    const job = jobs[index];
-    const top = job.getBoundingClientRect().top + scrollY;
-    const offset = Math.max(16, (innerHeight - job.offsetHeight) / 2);
-    history.replaceState(null, '', '#' + job.id);
-    window.scrollTo({top: Math.max(0, top - offset), behavior: paused || reduced.matches ? 'instant' : 'smooth'});
+  function align(index, instant = false) {
+    const top = scrollY + center(panels[index]) - innerHeight / 2;
+    window.scrollTo({top, behavior: instant || paused || reduced.matches ? 'instant' : 'smooth'});
     schedule();
+  }
+  function settle() {
+    const {index, aligned} = position();
+    if (aligned || paused || reduced.matches) return;
+    const panel = panels[index].getBoundingClientRect();
+    // Keep long text freely scrollable and allow the header and footer to leave the dial.
+    if (panel.height > innerHeight * .85) return;
+    if (center(panels[0]) > innerHeight/2 || center(panels.at(-1)) < innerHeight/2) return;
+    // A short wheel gesture should advance instead of repeatedly snapping back.
+    const drift = innerHeight / 2 - center(panels[index]);
+    const target = restingIndex === index && Math.abs(drift) > 48
+      ? index + Math.sign(drift) : index;
+    if (panels[target]) align(target);
+  }
+  function jump(index) {
+    clearTimeout(settleTimer);
+    history.replaceState(null, '', '#' + jobs[index].id);
+    align(index);
   }
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => jump(index));
@@ -144,11 +173,15 @@ function setupTimeline(journey) {
   // Align deep links to the wheel even on tall screens.
   function alignFragment() {
     const job = jobs.find(item => '#' + item.id === location.hash);
-    if (job) job.scrollIntoView({block:'center', behavior:'instant'});
+    if (job) align(jobs.indexOf(job), true);
   }
   addEventListener('hashchange', alignFragment);
   addEventListener('load', alignFragment);
-  addEventListener('scroll', schedule, {passive:true});
+  addEventListener('scroll', () => {
+    schedule();
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settle, 170);
+  }, {passive:true});
   addEventListener('resize', schedule);
   addEventListener('pageshow', schedule);
   followScroll();

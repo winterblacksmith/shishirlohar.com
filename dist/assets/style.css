@@ -94,7 +94,7 @@ body[data-page=experience] .page-heading{margin:0 auto;max-width:860px}
 .timeline-index{display:none}
 .tracking{display:grid;grid-template-columns:29% minmax(0,1fr);gap:3%}
 .tracking .timeline-index{
-  --radius:344px;--pivot:54%;--step:18deg;--arm:108px;
+  --radius:344px;--pivot:38%;--step:16deg;--arm:155px;
   position:sticky;top:18vh;align-self:start;display:block;height:64vh;
   overflow:hidden;isolation:isolate;
   mask-image:linear-gradient(transparent,#000 13% 87%,transparent)
@@ -119,20 +119,20 @@ body[data-page=experience] .page-heading{margin:0 auto;max-width:860px}
   background:radial-gradient(closest-side,color-mix(in srgb,var(--lamp) 11%,transparent),transparent)
 }
 .timeline-index button{
-  position:absolute;left:var(--pivot);top:50%;height:76px;width:var(--arm);
+  position:absolute;left:var(--pivot);top:50%;height:68px;width:var(--arm);
   padding:0;border:0;background:transparent;color:var(--text);opacity:.32;
   transform-origin:calc(0px - var(--radius)) 50%;
   transform:translateY(-50%) rotate(calc(var(--distance) * var(--step)));
-  font:500 36px/1 ui-monospace,monospace;letter-spacing:-.07em;
+  font-size:17px;font-weight:550;line-height:1.25;letter-spacing:-.025em;
   font-variant-numeric:tabular-nums
 }
 .timeline-index button span{display:inline-block}
 .timeline-index button[data-depth="2"]{opacity:.27}
 .timeline-index button:is(:hover,:focus-visible){opacity:1;color:var(--strong)}
 .timeline-index button[aria-current=step]{opacity:1;color:var(--lamp)}
-.timeline-index button[aria-current=step] span{transform:scale(1.42)}
+.timeline-index button[aria-current=step] span{transform:scale(1.17)}
 .timeline-index button[aria-current=step]:after{
-  content:"";position:absolute;top:50%;left:95%;width:55px;height:1px;
+  content:"";position:absolute;top:50%;left:93%;width:32px;height:1px;
   background:linear-gradient(to right,var(--lamp),transparent)
 }
 .timeline{min-width:0}
@@ -151,14 +151,14 @@ body[data-page=experience] .page-heading{margin:0 auto;max-width:860px}
   content:"";position:absolute;inset:0 -2% 0 -8%;pointer-events:none;
   background:radial-gradient(ellipse at 37% 50%,#f5c06408,transparent 60%)
 }
-html[data-motion=running] .timeline-index button{transition:transform .46s cubic-bezier(.22,.68,.23,1),color .3s,opacity .35s}
+html[data-motion=running] .timeline-index button{transition:color .16s,opacity .16s}
 html[data-motion=running] .timeline-index button span{transition:transform .4s}
 html[data-motion=running] .timeline .job{transition:opacity .35s,filter .35s}
 @media(max-width:800px){
   body[data-page=experience] .shell{width:calc(100% - 36px)}
-  .tracking{grid-template-columns:86px minmax(0,1fr);gap:10px}
-  .tracking .timeline-index{--radius:172px;--pivot:43%;--step:18deg;--arm:48px}
-  .timeline-index button{height:54px;font-size:21px}
+  .tracking{grid-template-columns:100px minmax(0,1fr);gap:10px}
+  .tracking .timeline-index{--radius:162px;--pivot:17%;--step:19deg;--arm:80px}
+  .timeline-index button{height:54px;font-size:12px}
   .timeline-index button[aria-current=step]:after{display:none}
   .timeline .job h2{font-size:21px;overflow-wrap:anywhere}
   .timeline .job h3{font-size:15px}
@@ -167,6 +167,28 @@ html[data-motion=running] .timeline .job{transition:opacity .35s,filter .35s}
 }
 @media(max-height:650px){
   .tracking .timeline-index{--radius:165px;--step:20deg}
-  .timeline-index button{font-size:22px;height:50px}
+  .timeline-index button{height:50px}
 }
 @media print{.tracking .timeline-index{display:none}.tracking .timeline .job{opacity:1!important;filter:none!important;min-height:0}.journey{display:block}}
+
+.timeline-index small{display:block;font-size:.82em;letter-spacing:0;margin-top:3px;font-weight:400}
+.timeline-index button span{white-space:nowrap}
+.timeline-index button[data-depth="2"]{opacity:.22}
+.timeline-index button[data-depth="3"]{opacity:.08}
+.timeline-index button[data-depth="4"],.timeline-index button[data-depth="5"]{opacity:0;pointer-events:none}
+.timeline-index button:focus-visible{opacity:1}
+.journey:not(.aligned) .lamp{background:var(--wire);box-shadow:none}
+.journey:not(.aligned) .lamp:before{opacity:0}
+.timeline .milestone{display:flow-root}
+.timeline .job{padding-block:34px}
+.tracking .job:not(.lit,:focus-within){opacity:.62}
+@media(min-width:801px) and (max-width:1000px){
+  .tracking .timeline-index{--pivot:28%;--arm:134px}
+  .timeline-index button{font-size:15px}
+  .timeline-index button[aria-current=step]:after{display:none}
+}
+@media(max-width:800px){
+  .timeline-index button{font-size:12px}
+  .timeline-index button[aria-current=step] span{transform:scale(1.1)}
+  .timeline .job h2{overflow-wrap:anywhere}
+}
