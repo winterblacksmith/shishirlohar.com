@@ -91,3 +91,61 @@ document.querySelectorAll('.project').forEach(card => {
   card.append(svg);
   orbitObserver.observe(card);
 });
+
+function setupTimeline(journey) {
+  const rail = journey.querySelector('.timeline-index');
+  const tabs = [...rail.querySelectorAll('button')];
+  const jobs = tabs.map(tab => document.getElementById(tab.dataset.job));
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let active = -1, pending = false;
+  function select(index) {
+    if (active === index) return;
+    active = index;
+    jobs.forEach((job, i) => {
+      job.classList.toggle('lit', i === index);
+      if (i === index) tabs[i].setAttribute('aria-current', 'step');
+      else tabs[i].removeAttribute('aria-current');
+    });
+    const tab = tabs[index];
+    if (rail.scrollWidth > rail.clientWidth) {
+      rail.scrollLeft = tab.offsetLeft + (tab.offsetWidth - rail.clientWidth) / 2;
+    }
+  }
+  function followScroll() {
+    pending = false;
+    const anchor = innerHeight * .45;
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const index = jobs.findLastIndex(job => job.getBoundingClientRect().top <= anchor);
+    select(atEnd ? jobs.length - 1 : Math.max(0, index));
+  }
+  function schedule() {
+    if (!pending) requestAnimationFrame(followScroll);
+    pending = true;
+  }
+  function jump(index) {
+    const job = jobs[index];
+    const top = job.getBoundingClientRect().top + scrollY;
+    const offset = Math.max(rail.clientHeight < 100 ? 66 : 24, innerHeight * .45 - job.offsetHeight / 2);
+    history.replaceState(null, '', '#' + job.id);
+    window.scrollTo({top: Math.max(0, top - offset), behavior: paused || reduced.matches ? 'instant' : 'smooth'});
+    select(index);
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => jump(index));
+    tab.addEventListener('keydown', event => {
+      const target = {ArrowDown:index+1, ArrowRight:index+1, ArrowUp:index-1, ArrowLeft:index-1,
+        Home:0, End:tabs.length-1}[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      const next = Math.min(tabs.length-1, Math.max(0, target));
+      tabs[next].focus({preventScroll:true});
+      jump(next);
+    });
+  });
+  journey.classList.add('tracking');
+  addEventListener('scroll', schedule, {passive:true});
+  addEventListener('resize', schedule);
+  addEventListener('pageshow', schedule);
+  followScroll();
+}
+if ($('.journey')) setupTimeline($('.journey'));

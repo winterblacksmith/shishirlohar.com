@@ -61,3 +61,55 @@ html[data-motion=paused] .project-orbit rect,html[data-motion=paused] .name span
 @media(prefers-reduced-motion:reduce){.project-orbit rect,.name span{animation:none!important}}
 /* Four navigation links remain on one row on narrow phones. */
 @media(max-width:620px){header nav{gap:12px}header nav a{white-space:nowrap}}
+
+/* Match the lab's desktop canvas without stretching the reading column. */
+body[data-page=projects] .shell{width:min(1240px,100% - 64px)}
+body:is([data-page=projects],[data-page=experience]) header{max-width:860px;margin-inline:auto}
+#projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#projects .project{display:flex;flex-direction:column;margin:0;min-width:0;padding:clamp(20px,2vw,28px)}
+.project-actions{display:flex;gap:6px 18px;flex-wrap:wrap}
+#projects h2{font-size:24px}
+#projects h3{line-height:1.4}
+#projects p{line-height:1.6}
+#projects .tags{margin-top:auto}
+@media(max-width:1050px){#projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+  body[data-page=projects] .shell{width:calc(100% - 40px)}
+  #projects{grid-template-columns:1fr;gap:16px}
+}
+
+/* Scroll position selects a role. Its height stays fixed while the light moves. */
+body[data-page=experience] .shell{width:min(940px,100% - 64px)}
+.journey{display:grid;grid-template-columns:190px minmax(0,1fr);gap:36px;margin:38px 0 36px}
+.timeline-index{display:none}
+.tracking .timeline-index{position:sticky;top:calc(45vh - 112px);align-self:start;display:grid;gap:4px}
+.timeline-index button{position:relative;padding:10px 0 10px 22px;text-align:left;font-size:14px;color:var(--text);line-height:1.4}
+.timeline-index button:before{position:absolute;content:"";left:0;top:50%;width:6px;height:6px;transform:translateY(-50%);border-radius:50%;background:currentColor}
+.timeline-index button:is(:hover,[aria-current=step]){color:var(--accent)}
+.timeline-index button[aria-current=step]:before{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 14%,transparent)}
+.timeline{grid-column:2;position:relative}
+.timeline:before{position:absolute;content:"";inset:0 auto 0 0;width:1px;background:var(--line)}
+.timeline .job{position:relative;padding:26px 0 40px 34px;border:0;scroll-margin-top:18vh}
+.timeline .job:before{position:absolute;content:"";width:11px;height:11px;left:-6px;top:30px;background:var(--surface);border:1px solid var(--text);border-radius:50%}
+.timeline .job h2{line-height:1.35}
+.timeline .job .eyebrow{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.tracking .job:not(.lit,:focus-within,:hover){opacity:.62;filter:grayscale(1)}
+.timeline .job:is(.lit,:focus-within,:hover):before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 13%,transparent),0 0 21px var(--accent)}
+.timeline .job:is(.lit,:focus-within,:hover) .eyebrow{color:var(--accent)}
+.timeline .job.lit:after{position:absolute;content:"";inset:45px auto 0 0;width:1px;background:linear-gradient(var(--accent),transparent)}
+html[data-motion=running] .timeline .job{transition:opacity .32s,filter .32s}
+html[data-motion=running] .timeline .job:before{transition:box-shadow .32s,background .32s}
+@media(max-width:800px){
+  body[data-page=experience] .shell{width:calc(100% - 40px)}
+  .journey{display:block;margin:22px 0 24px}
+  .tracking .timeline-index{top:0;z-index:3;display:flex;gap:0;background:var(--bg);border-block:1px solid var(--line);padding:8px 0;overflow-x:auto;scrollbar-width:none}
+  .timeline-index button{padding:8px 10px;font-size:13px;white-space:nowrap}
+  .timeline-index button:before{display:none}
+  .timeline-index button[aria-current=step]{background:var(--surface);border-radius:8px}
+  .timeline{margin-left:6px}
+  .timeline .job{padding-left:22px;scroll-margin-top:80px}
+}
+@media print{.tracking .timeline-index{display:none}.tracking .timeline .job{opacity:1!important;filter:none!important}.journey{display:block}}
+.timeline-index button{background:transparent;border:0;border-radius:6px;text-align:left}
+.timeline .job:last-child{min-height:calc(56vh - 155px)}
+@media(max-width:800px){.timeline-index button{flex-shrink:0}}
