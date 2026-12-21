@@ -79,15 +79,8 @@ body:is([data-page=projects],[data-page=experience]) header{max-width:860px;marg
 }
 
 /* A fixed reading point on the right edge of a rotating timeline. */
-body[data-page=experience]{
-  --bg:#0b1421;--surface:#132135;--text:#adbccc;--strong:#f0f4fa;
-  --lamp:#ffcf80;--wire:#394c65;--line:#2a3a50;--accent:var(--lamp);
-  background-color:var(--bg)
-}
-html[data-theme=light] body[data-page=experience]{
-  --bg:#f7fafc;--surface:white;--text:#45576b;--strong:#152434;
-  --lamp:#956014;--wire:#a7b6c4;--line:#d1dce6
-}
+body[data-page=experience]{--lamp:#ffcf80;--wire:#475454}
+html[data-theme=light] body[data-page=experience]{--lamp:#956014;--wire:#a7b6c4}
 body[data-page=experience] .shell{width:min(100% - 64px,1020px)}
 body[data-page=experience] .page-heading{margin:0 auto;max-width:860px}
 .journey{margin:14px auto 24px}
@@ -147,10 +140,7 @@ body[data-page=experience] .page-heading{margin:0 auto;max-width:860px}
 .tracking .job:not(.lit,:focus-within){opacity:.5;filter:grayscale(1)}
 .tracking .job:not(.lit):hover{opacity:.78}
 .timeline .job.lit .eyebrow{color:var(--lamp)}
-.timeline .job.lit:before{
-  content:"";position:absolute;inset:0 -2% 0 -8%;pointer-events:none;
-  background:radial-gradient(ellipse at 37% 50%,#f5c06408,transparent 60%)
-}
+
 html[data-motion=running] .timeline-index button{transition:color .16s,opacity .16s}
 html[data-motion=running] .timeline-index button span{transition:transform .4s}
 html[data-motion=running] .timeline .job{transition:opacity .35s,filter .35s}
