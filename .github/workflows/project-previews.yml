@@ -1,0 +1,19 @@
+name: Capture portfolio previews
+on:
+  push:
+    branches: [project-preview-captures]
+    paths: ['capture-previews.py']
+permissions:
+  contents: read
+jobs:
+  previews:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          pip install playwright Pillow
+          playwright install chromium
+          python capture-previews.py
