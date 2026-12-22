@@ -15,7 +15,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://shishirlohar.com/experience/" />
     <link rel="icon" href="/assets/favicon.svg?v=727f2134fbea" />
-    <link rel="stylesheet" href="/assets/style.css?v=b51eec1da5b0" />
+    <link rel="stylesheet" href="/assets/style.css?v=7e66429fde6c" />
     <script src="/assets/theme.js?v=e03df0f86d0c"></script>
   </head>
   <body data-page="experience">
@@ -57,7 +57,7 @@
             <button data-job="warnell" aria-label="Apr 2026, Present, PERSEUS" title="PERSEUS"><span>Apr 2026<small>Present</small></span></button>
             <button data-job="spotr" aria-label="May 2026, Aug 2026, Spotr" title="Spotr"><span>May 2026<small>Aug 2026</small></span></button>
             <button data-job="forage" aria-label="Feb 2026, Mar 2026, JPMorgan / Forage" title="JPMorgan / Forage"><span>Feb 2026<small>Mar 2026</small></span></button>
-            <button data-job="masters" aria-label="Jan 2026, May 2028, M.S. in Artificial Intelligence" title="M.S. in Artificial Intelligence"><span>Jan 2026<small>May 2028</small></span></button>
+            <button data-job="masters" aria-label="Jan 2027, May 2028, M.S. in Artificial Intelligence" title="M.S. in Artificial Intelligence"><span>Jan 2027<small>May 2028</small></span></button>
             <button data-job="education" aria-label="Dec 2026, Graduated, B.S. in Computer Science" title="B.S. in Computer Science"><span>Dec 2026<small>Graduated</small></span></button>
           </div>
           <div class="timeline">
@@ -75,14 +75,14 @@
             through REST APIs, with incident history and reports in a React dashboard.
           </p>
           <p>
-            Developing an agentic investigator with the OpenAI API and MCP tools to analyze workflow
-            logs, commits, and test failures, generating evidence-backed root-cause hypotheses and
-            recommended fixes.
+            Built an LLM agent that reads workflow logs, commits, and test results through four
+            read-only tools and submits a root-cause report. Reports that cite evidence that doesn’t
+            exist go back to the model. It runs on OpenAI, Gemini, or Groq models.
           </p>
           <p>
-            Designing Docker services on our local server and React hosting on AWS S3/CloudFront,
-            with GitHub Actions CI/CD, Discord notifications, event retries and deduplication,
-            automated tests, and peer code reviews.
+            The backend verifies webhooks, removes duplicate events, and redacts secrets before
+            storing anything, with 58 tests running against PostgreSQL. Next up: MCP access, Discord
+            notifications, and hosting the dashboard on AWS.
           </p>
         </div></section>
         <section class="job" id="warnell"><div class="milestone">
@@ -99,19 +99,19 @@
             and interactive maps across 500,000+ records.
           </p>
           <p>
-            I tested four Llama and Qwen models on 100+ prompts and built Streamlit workflows
-            that produce visualizations in under 30 seconds. The same work could take up to an hour by hand. I deployed PANDA on Railway with Docker.
+            I tested four local Llama and Qwen models on 100+ prompts, found their answers too
+            inaccurate, and moved to GPT-OSS with Gemini as a fallback. My Streamlit workflows produce visualizations in under 30 seconds. The same work could take up to an hour by hand. I deployed PANDA on Railway with Docker.
           </p>
           <ul class="tags" aria-label="PANDA technologies">
             <li>Gemini</li><li>GPT-OSS</li><li>Python</li><li>SQL</li><li>Streamlit</li><li>Docker</li>
           </ul>
           <div class="panda-gallery">
             <button type="button" class="project-preview" aria-label="Enlarge PANDA home screen" aria-haspopup="dialog">
-              <img src="/assets/previews/panda.webp" alt="PANDA · Ask a question about a forestry dataset">
+              <img src="/assets/previews/panda.webp?v=1340c17907e3" alt="PANDA · Ask a question about a forestry dataset">
               <span aria-hidden="true">⤢</span>
             </button>
             <button type="button" class="project-preview" aria-label="Enlarge PANDA Forest stand ages, acreage and tree composition" aria-haspopup="dialog">
-              <img src="/assets/previews/panda-detail.webp" alt="PANDA · Forest stand ages, acreage and tree composition">
+              <img src="/assets/previews/panda-detail.webp?v=81559e1ea851" alt="PANDA · Forest stand ages, acreage and tree composition">
               <span aria-hidden="true">⤢</span>
             </button>
           </div>
@@ -137,7 +137,7 @@
           </p>
         </div></section>
         <section class="job" id="masters"><div class="milestone">
-          <p class="eyebrow">January 2026 – May 2028 (expected)</p>
+          <p class="eyebrow">January 2027 – May 2028 (expected)</p>
           <h2>University of Georgia</h2>
           <h3>M.S. in Artificial Intelligence</h3>
         </div></section>
@@ -147,15 +147,15 @@
           <h3>B.S. in Computer Science</h3>
           <p>Franklin College of Arts and Sciences · GPA 3.5/4.0</p>
           <p>
-            Coursework in software engineering, algorithms, systems programming, web programming,
-            and robotics.
+            Coursework in artificial intelligence, algorithms, software engineering, systems
+            programming, networks, web programming, and robotics.
           </p>
         </div></section>
           </div>
         </div>
         <a
           class="primary-link"
-          href="/assets/shishir-lohar-resume.pdf?v=850dfe616178"
+          href="/assets/shishir-lohar-resume.pdf?v=4751a25e26d3"
           target="_blank"
           rel="noopener"
           >read the full résumé <span>↗</span></a
@@ -169,7 +169,7 @@
               >linkedin ↗</a
             ><a href="mailto:shishirlohar@gmail.com">email ↗</a>
           </div>
-          <a href="/assets/shishir-lohar-resume.pdf?v=850dfe616178" target="_blank" rel="noopener"
+          <a href="/assets/shishir-lohar-resume.pdf?v=4751a25e26d3" target="_blank" rel="noopener"
             >résumé ↗</a
           >
         </div>
@@ -198,7 +198,7 @@
         ><a href="/projects/">Projects <span>02</span></a
         ><a href="/experience/">Experience <span>03</span></a
         ><a href="/quant/">Orion Quant Lab <span>04</span></a
-        ><a href="/assets/shishir-lohar-resume.pdf?v=850dfe616178" target="_blank" rel="noopener"
+        ><a href="/assets/shishir-lohar-resume.pdf?v=4751a25e26d3" target="_blank" rel="noopener"
           >Open résumé <span>↗</span></a
         ><a href="mailto:shishirlohar@gmail.com">Send an email <span>↗</span></a
         ><a href="https://github.com/winterblacksmith">GitHub <span>↗</span></a
@@ -207,6 +207,6 @@
       <p id="command-empty" hidden>No matching commands.</p>
       <div class="palette-help">↑ ↓ navigate <span>↵ open</span></div>
     </dialog>
-    <script src="/assets/app.js?v=d10815200a08" defer></script>
+    <script src="/assets/app.js?v=51e41bc632f1" defer></script>
   </body>
 </html>

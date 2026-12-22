@@ -62,3 +62,11 @@ Validation: site checks and 14 tests; browser navigation and mobile overflow che
 - Delivery now returns feedback to assembly, with no idle hold between cycles.
 - Removed offscreen auto-pausing; explicit pause and reduced motion remain supported.
 - Revalidate pages after releases to prevent stale Projects/Experience navigation.
+
+## 2026-12-22 — AI-first portfolio copy
+
+- Lead with PANDA and KTPI on the home and projects pages; added a link to the live PANDA app.
+- Corrected the M.S. start date to January 2027.
+- Describe KTPI as built today. MCP access and Discord notifications are listed as planned.
+- Describe PANDA's move from local models to GPT-OSS and Gemini.
+- Replaced the published résumé.
