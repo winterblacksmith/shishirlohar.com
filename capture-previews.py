@@ -11,25 +11,20 @@ def save(key, raw):
     for j in range(0,len(code),3000):print("SNAP",key,code[j:j+3000])
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
-    p=browser.new_page(viewport=dict(width=1440,height=920))
-    p.goto('https://perseus-panda.up.railway.app/')
-    p.wait_for_timeout(8500)
-    p.get_by_text('Dataset library',exact=True).first.click(timeout=6000)
-    p.wait_for_timeout(2500)
-    save('library',p.screenshot())
-    p.keyboard.press('Escape')
-    p.wait_for_timeout(2000)
-    box=p.locator('textarea:visible').last
-    box.fill('Show a map of the stands colored by stand age for the earliest available year.',timeout=6000)
-    box.press('Enter')
-    for i in range(12):
-        p.wait_for_timeout(4000)
-        if p.frames[1:] and any('folium' in f.url for f in p.frames):break
-    p.wait_for_timeout(3500)
-    print('TEXT',p.locator('body').inner_text()[-600:])
-    save('answer',p.screenshot())
-    for f in p.frames:
-        if f.locator('.leaflet-container').count():
-            save('map',f.locator('.leaflet-container').first.screenshot(timeout=6000))
-            save('mapview',p.screenshot())
-            break
+    for w in [1440,390]:
+        p=browser.new_page(viewport=dict(width=w,height=900))
+        p.goto('https://shishirlohar.com/experience/#warnell')
+        for i in range(10):
+            if p.locator('.panda-gallery').count():break
+            p.wait_for_timeout(5000)
+            p.reload()
+        p.wait_for_timeout(1300)
+        print('CHECK',w,p.locator('#warnell .tags').inner_text(timeout=3000),p.locator('#warnell').bounding_box())
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth && document.querySelectorAll('.panda-gallery img').length===2 && [...document.querySelectorAll('.panda-gallery img')].every(i=>i.naturalWidth)")
+        save('screen'+str(w),p.screenshot())
+        for i in range(2):
+            p.locator('.panda-gallery button').nth(i).click(timeout=4000)
+            p.wait_for_selector('.preview-modal[open]',timeout=3000)
+            p.keyboard.press('Escape')
+            assert not p.locator('.preview-modal').is_visible()
+        p.close()
