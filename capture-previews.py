@@ -14,5 +14,22 @@ with sync_playwright() as pw:
     p=browser.new_page(viewport=dict(width=1440,height=920))
     p.goto('https://perseus-panda.up.railway.app/')
     p.wait_for_timeout(8500)
-    print('TEXT',p.locator('body').inner_text()[:1400])
-    save('panda',p.screenshot())
+    p.get_by_text('Dataset library',exact=True).first.click(timeout=6000)
+    p.wait_for_timeout(2500)
+    save('library',p.screenshot())
+    p.keyboard.press('Escape')
+    p.wait_for_timeout(2000)
+    box=p.locator('textarea:visible').last
+    box.fill('Show a map of the stands colored by stand age for the earliest available year.',timeout=6000)
+    box.press('Enter')
+    for i in range(12):
+        p.wait_for_timeout(4000)
+        if p.frames[1:] and any('folium' in f.url for f in p.frames):break
+    p.wait_for_timeout(3500)
+    print('TEXT',p.locator('body').inner_text()[-600:])
+    save('answer',p.screenshot())
+    for f in p.frames:
+        if f.locator('.leaflet-container').count():
+            save('map',f.locator('.leaflet-container').first.screenshot(timeout=6000))
+            save('mapview',p.screenshot())
+            break
