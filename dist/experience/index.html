@@ -94,18 +94,27 @@
           </h2>
           <h3>Software Engineer Intern</h3>
           <p>
-            Building an AI assistant with local LLMs that translates natural-language questions into
-            validated SQL and interactive maps across large forestry datasets.
+            I’m building <a href="https://perseus-panda.up.railway.app/" target="_blank" rel="noopener noreferrer">PANDA ↗</a>,
+            a forestry assistant that turns plain-English questions into validated SQL queries
+            and interactive maps across 500,000+ records.
           </p>
           <p>
-            Processed 500K+ rows with Pandas and Qwen2.5 to create Streamlit visualizations in under
-            30 seconds for workflows that could take up to an hour manually. Evaluated four Llama
-            and Qwen models across 100+ prompts.
+            I tested four Llama and Qwen models on 100+ prompts and built Streamlit workflows
+            that produce visualizations in under 30 seconds. The same work could take up to an hour by hand. I deployed PANDA on Railway with Docker.
           </p>
-          <p>
-            Deployed with Docker on Railway, integrating persistent storage, deterministic
-            fallbacks, and Leaflet/Folium maps, with updates documented in Linear.
-          </p>
+          <ul class="tags" aria-label="PANDA technologies">
+            <li>Gemini</li><li>GPT-OSS</li><li>Python</li><li>SQL</li><li>Streamlit</li><li>Docker</li>
+          </ul>
+          <div class="panda-gallery">
+            <button type="button" class="project-preview" aria-label="Enlarge PANDA home screen" aria-haspopup="dialog">
+              <img src="/assets/previews/panda.webp" alt="PANDA · Ask a question about a forestry dataset">
+              <span aria-hidden="true">⤢</span>
+            </button>
+            <button type="button" class="project-preview" aria-label="Enlarge PANDA Forest stand ages, acreage and tree composition" aria-haspopup="dialog">
+              <img src="/assets/previews/panda-detail.webp" alt="PANDA · Forest stand ages, acreage and tree composition">
+              <span aria-hidden="true">⤢</span>
+            </button>
+          </div>
         </div></section>
         <section class="job" id="spotr"><div class="milestone">
           <p class="eyebrow">May — August 2026</p>
@@ -169,6 +178,10 @@
         </div>
       </footer>
     </div>
+    <dialog class="preview-modal" aria-labelledby="preview-caption">
+      <div><span id="preview-caption"></span><button type="button" autofocus>Close</button></div>
+      <img alt="">
+    </dialog>
     <dialog id="palette" aria-labelledby="palette-title">
       <div class="palette-heading">
         <h2 id="palette-title">Go somewhere.</h2>
