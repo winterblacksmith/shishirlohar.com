@@ -97,7 +97,8 @@ Keep the old site live until the new origin passes checks. This site's canonical
 ## Orion Quant Lab daily data releases
 
 The GitHub deployment workflow runs weekdays at 23:30 UTC. It refreshes SPY data, validates it and runs the site
-checks before packaging. Any refresh/check failure leaves production unchanged.
+checks before packaging. If the SPY refresh fails, the workflow keeps the prices already
+live and continues; any failed check leaves production unchanged.
 The release directory ID for this workflow is now the first 40 hexadecimal
 characters of the archive SHA-256, so daily data releases do not reuse a source
 commit's old directory. The existing server helper accepts this format unchanged.
