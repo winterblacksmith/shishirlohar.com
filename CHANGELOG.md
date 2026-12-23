@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-22
+
+- Renamed CardLab to Poker & Blackjack Bot. Its address is still `/cardlab/`.
+- Added the Kalshi Trading Bot and the AI Research Assistant role starting January 2027.
+- Ended the Warnell internship in December 2026, added KTPI's AWS deploy pipeline, and
+  replaced the résumé.
+
 ## 2026-10-15
 
 - Pinned the reviewed Orion Quant Lab release with the moving-average backtest and
