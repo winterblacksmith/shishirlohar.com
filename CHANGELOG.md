@@ -2,6 +2,8 @@
 
 ## 2026-12-23
 
+- Added the options pricer and the weekday Linux and Nginx deploys to the Orion card, and
+  updated the résumé to match.
 - Replaced PANDA's project image with its home screen.
 - Published the new résumé as `Shishir Lohar RESUME Dec 22.pdf` and matched the research role
   to it.
