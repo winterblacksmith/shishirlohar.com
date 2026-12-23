@@ -6,6 +6,7 @@
 - Published the new résumé as `Shishir Lohar RESUME Dec 22.pdf` and matched the research role
   to it.
 - When the daily SPY refresh fails, the deploy keeps the prices already live instead of stopping.
+- Quant Lab pages now link to whichever résumé the home page uses.
 
 ## 2026-12-22
 

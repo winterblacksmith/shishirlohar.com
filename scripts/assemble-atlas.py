@@ -18,6 +18,16 @@ def read_lock():
     return lock
 
 
+def link_resume(destination):
+    """Point Orion's pinned résumé links at the file the portfolio serves now."""
+    resume = re.search(r'/assets/[^"?]*RESUME[^"?]*\.pdf', (destination / 'index.html').read_text())
+    if not resume:
+        raise ValueError('No résumé link found on the home page')
+    for page in (destination / 'quant').rglob('*.html'):
+        page.write_text(re.sub(r'https://shishirlohar\.com/assets/[^"?]*\.pdf(?:\?v=\w+)?',
+                               lambda _: 'https://shishirlohar.com' + resume[0], page.read_text()))
+
+
 def assemble(source, destination, revision):
     actual = subprocess.check_output(['git', '-C', str(source), 'rev-parse', 'HEAD'], text=True).strip()
     if actual != revision:
@@ -38,6 +48,7 @@ def assemble(source, destination, revision):
         if target.exists():
             shutil.rmtree(target)
         shutil.copytree(source / 'dist' / part, target)
+    link_resume(destination)
     (destination / 'assets/quant/release.json').write_text(json.dumps({
         'repository': REPOSITORY, 'revision': revision,
     }, indent=2) + '\n')
