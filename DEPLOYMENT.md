@@ -77,7 +77,7 @@ In another terminal:
 ```sh
 curl -f http://127.0.0.1:8080/health
 curl -I http://127.0.0.1:8080/projects/
-curl -I http://127.0.0.1:8080/assets/shishir-lohar-resume.pdf
+curl -I http://127.0.0.1:8080/assets/Shishir%20Lohar%20RESUME%20Dec%2022.pdf
 curl -I http://127.0.0.1:8080/does-not-exist
 ```
 

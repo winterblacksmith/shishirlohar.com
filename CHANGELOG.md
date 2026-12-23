@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23
+
+- Replaced PANDA's project image with its home screen.
+- Published the new résumé as `Shishir Lohar RESUME Dec 22.pdf` and matched the research role
+  to it.
+
 ## 2026-12-22
 
 - Renamed CardLab to Poker & Blackjack Bot. Its address is still `/cardlab/`.

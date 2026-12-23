@@ -1,6 +1,6 @@
 from pathlib import Path
 from html.parser import HTMLParser
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 import sys
 root = Path(sys.argv[1] if len(sys.argv) > 1 else 'dist')
 class Links(HTMLParser):
@@ -9,7 +9,7 @@ class Links(HTMLParser):
         for key in ('href','src'):
             href = attrs.get(key, '')
             if href.startswith('/'):
-                path = root / urlsplit(href).path.lstrip('/')
+                path = root / unquote(urlsplit(href).path).lstrip('/')
                 if path.is_dir(): path = path / 'index.html'
                 assert path.is_file(), f'Missing local resource: {href}'
 for page in root.rglob('*.html'):

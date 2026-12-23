@@ -17,7 +17,7 @@ Personal project cards should link directly to the project's repository and use 
 - `dist/experience/index.html`: roles and education.
 - `dist/assets/style.css`: responsive design and motion.
 - `dist/assets/app.js`: interactions; `theme.js`: early theme restoration.
-- `dist/assets/shishir-lohar-resume.pdf`: supplied resume, served by the résumé link.
+- `dist/assets/Shishir Lohar RESUME Dec 22.pdf`: supplied resume, served by the résumé link.
 
 Header/footer markup is shared manually between the three HTML pages. Theme and animation preferences persist locally. Reduced-motion settings are respected. No analytics, third-party fonts, or tracking are installed. Project pages link to verified profile or experience destinations rather than guessed repository URLs.
 
