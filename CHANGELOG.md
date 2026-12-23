@@ -5,6 +5,7 @@
 - Replaced PANDA's project image with its home screen.
 - Published the new résumé as `Shishir Lohar RESUME Dec 22.pdf` and matched the research role
   to it.
+- When the daily SPY refresh fails, the deploy keeps the prices already live instead of stopping.
 
 ## 2026-12-22
 

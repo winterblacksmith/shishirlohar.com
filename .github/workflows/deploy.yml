@@ -51,7 +51,15 @@ jobs:
 
       - name: Refresh completed daily market data
         working-directory: .atlas-source
-        run: npm run refresh:data
+        # A bad provider response must not block the site: keep the prices already live.
+        run: |
+          if ! npm run refresh:data; then
+            echo "::warning::Market data refresh failed; keeping the published prices."
+            curl --fail --silent --show-error --retry 3 --output live-spy.json \
+              https://shishirlohar.com/assets/quant/spy.json
+            python3 -c "import json; d = json.load(open('live-spy.json')); assert d['ticker'] == 'SPY' and len(d['rows']) > 1000"
+            mv live-spy.json dist/assets/quant/spy.json
+          fi
 
       - name: Validate Orion Quant Lab
         working-directory: .atlas-source
